@@ -10,7 +10,8 @@
     "dev": "node --env-file=.env --watch src/server.js",
     "start": "node --env-file=.env src/server.js",
     "db:migrate": "node --env-file=.env src/db/migrate.js",
-    "db:seed": "node --env-file=.env src/db/seed.js"
+    "db:seed": "node --env-file=.env src/db/seed.js",
+    "load:test": "node --env-file=.env src/load-test.js"
   },
   "dependencies": {
     "express": "^5.0.0",
