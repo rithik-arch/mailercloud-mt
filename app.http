@@ -1,0 +1,59 @@
+@baseUrl = http://127.0.0.1:3000
+@formId = rest-client-demo
+
+### Check API and MySQL connectivity (200)
+GET {{baseUrl}}/health
+
+### Create a submission with a fresh key (201)
+# @name createSubmission
+POST {{baseUrl}}/submissions
+Content-Type: application/json
+
+{
+  "form_id": "{{formId}}",
+  "idempotency_key": "rest-client-01",
+  "email": "user@example.com",
+  "data": { "name": "John", "message": "Hello" }
+}
+
+### Retry the submission above (200 with the original record)
+# Send the create request first so REST Client can read its response.
+POST {{baseUrl}}/submissions
+Content-Type: application/json
+
+{
+  "form_id": "{{formId}}",
+  "idempotency_key": "{{createSubmission.response.body.$.idempotency_key}}",
+  "email": "user@example.com",
+  "data": { "message": "A retry keeps the original message" }
+}
+
+### List the first page (200, up to 10 records)
+GET {{baseUrl}}/forms/{{formId}}/submissions
+
+### List the second page (200)
+GET {{baseUrl}}/forms/{{formId}}/submissions?page=2
+
+### Reject an invalid email (400)
+POST {{baseUrl}}/submissions
+Content-Type: application/json
+
+{
+  "form_id": "{{formId}}",
+  "idempotency_key": "rest-client-invalid-email",
+  "email": "invalid-email",
+  "data": {}
+}
+
+### Reject a missing form_id (400)
+POST {{baseUrl}}/submissions
+Content-Type: application/json
+
+{
+  "idempotency_key": "rest-client-missing-form",
+  "email": "user@example.com",
+  "data": {}
+}
+
+### Reject an invalid page (400)
+GET {{baseUrl}}/forms/{{formId}}/submissions?page=0

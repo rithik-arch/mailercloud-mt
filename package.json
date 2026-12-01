@@ -1,0 +1,21 @@
+{
+  "name": "mailercloud-mt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env --watch src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "db:migrate": "node --env-file=.env src/db/migrate.js",
+    "db:seed": "node --env-file=.env src/db/seed.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "joi": "^18.3.1",
+    "mysql2": "^3.0.0",
+    "sequelize": "^6.37.0"
+  }
+}
