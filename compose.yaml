@@ -1,0 +1,32 @@
+x-flink-build: &flink-build
+  context: .
+  target: flink
+
+services:
+  jobmanager:
+    build: *flink-build
+    command: jobmanager
+    ports:
+      - "127.0.0.1:${FLINK_UI_PORT:-8081}:8081"
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+
+  taskmanager:
+    build: *flink-build
+    command: taskmanager
+    depends_on:
+      - jobmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 2
+
+  node:
+    build:
+      context: .
+      target: node
+    init: true
+    command: ["sleep", "infinity"]
+    environment:
+      FLINK_REST_URL: http://jobmanager:8081
