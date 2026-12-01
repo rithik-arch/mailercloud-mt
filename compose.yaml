@@ -11,6 +11,9 @@ services:
     environment:
       FLINK_PROPERTIES: |
         jobmanager.rpc.address: jobmanager
+    volumes:
+      - flink-checkpoints:/opt/flink/checkpoints
+      - ./flink/sql:/opt/flink/sql:ro
 
   taskmanager:
     build: *flink-build
@@ -21,6 +24,8 @@ services:
       FLINK_PROPERTIES: |
         jobmanager.rpc.address: jobmanager
         taskmanager.numberOfTaskSlots: 2
+    volumes:
+      - flink-checkpoints:/opt/flink/checkpoints
 
   node:
     build:
@@ -53,3 +58,4 @@ services:
 
 volumes:
   mysql-data:
+  flink-checkpoints:

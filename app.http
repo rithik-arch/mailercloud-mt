@@ -11,7 +11,7 @@ Content-Type: application/json
 
 {
   "form_id": "{{formId}}",
-  "idempotency_key": "rest-client-01",
+  "idempotency_key": "rest-client-checkpoint-test-01",
   "email": "user@example.com",
   "data": { "name": "John", "message": "Hello" }
 }

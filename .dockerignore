@@ -1,2 +1,5 @@
 *
 !Dockerfile
+!flink/
+!flink/lib/
+!flink/lib/*.jar
