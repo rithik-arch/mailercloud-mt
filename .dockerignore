@@ -3,3 +3,7 @@
 !flink/
 !flink/lib/
 !flink/lib/*.jar
+!package.json
+!package-lock.json
+!src/
+!src/**

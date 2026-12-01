@@ -32,8 +32,19 @@ services:
       context: .
       target: node
     init: true
-    command: ["sleep", "infinity"]
+    command: ["node", "src/server.js"]
+    depends_on:
+      - mysql
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
     environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-mailercloud}"
+      MYSQL_USER: root
+      MYSQL_PASSWORD: "${MYSQL_ROOT_PASSWORD:-root}"
       FLINK_REST_URL: http://jobmanager:8081
 
   mysql:
